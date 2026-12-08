@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DiagnoMat 3.º EGB — Prototipo Navegable (G04 · UPSE)</title>
+<style>
+  :root {
+    --navy: #0f2942;
+    --blue: #1d5fa7;
+    --blue-light: #e8f1fb;
+    --teal: #0e7c7b;
+    --teal-light: #e6f6f5;
+    --amber: #b45309;
+    --amber-light: #fef3c7;
+    --red: #b91c1c;
+    --red-light: #fee2e2;
+    --green: #15803d;
+    --green-light: #dcfce7;
+    --slate-900: #0f172a;
+    --slate-700: #334155;
+    --slate-500: #64748b;
+    --slate-200: #e2e8f0;
+    --slate-100: #f1f5f9;
+    --bg: #f8fafc;
+    --white: #ffffff;
+    --radius: 12px;
+  }
+  body.high-contrast {
+    --bg: #ffffff;
+    --slate-200: #1e293b;
+    --slate-500: #0f172a;
+    --blue: #003380;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--slate-900);
+    line-height: 1.45;
+  }
+  header {
+    background: var(--navy);
+    color: var(--white);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    border-bottom: 4px solid #f59e0b;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-badge {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: #1d5fa7; display: grid; place-items: center;
+    font-weight: 800; font-size: 18px; border: 2px solid #93c5fd;
+  }
+  .brand h1 { margin: 0; font-size: 17px; font-weight: 700; }
+  .brand p { margin: 0; font-size: 12px; color: #cbd5e1; }
+  .header-right { display: flex; align-items: center; gap: 10px; font-size: 12px; }
+  .pill {
+    background: rgba(255,255,255,0.12);
+    padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.2);
+  }
+  .btn-contrast {
+    background: transparent; color: #fff; border: 1px solid #94a3b8;
+    padding: 5px 10px; border-radius: 8px; cursor: pointer; font-size: 12px;
+  }
+  nav {
+    background: var(--white);
+    border-bottom: 1px solid var(--slate-200);
+    padding: 0 24px;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+  }
+  nav button {
+    border: none; background: transparent; cursor: pointer;
+    padding: 14px 16px; font-size: 13.5px; font-weight: 600;
+    color: var(--slate-500); border-bottom: 3px solid transparent;
+    white-space: nowrap; transition: all 0.15s;
+  }
+  nav button:hover { color: var(--blue); }
+  nav button.active {
+    color: var(--blue); border-bottom-color: var(--blue);
+    background: #f8fbff;
+  }
+  .badge-req {
+    font-size: 10.5px; font-weight: 700; padding: 2px 6px;
+    border-radius: 6px; background: var(--blue-light); color: var(--blue);
+    margin-left: 6px;
+  }
+  main { max-width: 1180px; margin: 22px auto; padding: 0 20px 40px; }
+  .screen { display: none; }
+  .screen.active { display: block; }
+  .screen-banner {
+    background: var(--white); border: 1px solid var(--slate-200);
+    border-left: 5px solid var(--blue); border-radius: var(--radius);
+    padding: 14px 18px; margin-bottom: 18px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+  }
+  .screen-banner h2 { margin: 0 0 3px; font-size: 18px; color: var(--navy); }
+  .screen-banner p { margin: 0; font-size: 13px; color: var(--slate-500); }
+  .grid-2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media (max-width: 860px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--white); border: 1px solid var(--slate-200);
+    border-radius: var(--radius); padding: 18px;
+    box-shadow: 0 1px 3px rgba(15,23,42,0.04);
+  }
+  .card h3 { margin: 0 0 12px; font-size: 15px; color: var(--navy); display: flex; align-items: center; justify-content: space-between; }
+  .preset-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .preset-btn {
+    border: 1px solid var(--slate-200); background: var(--slate-100);
+    padding: 6px 11px; border-radius: 8px; cursor: pointer; font-size: 12.5px; font-weight: 600;
+    color: var(--slate-700);
+  }
+  .preset-btn.selected, .preset-btn:hover {
+    background: var(--blue); color: #fff; border-color: var(--blue);
+  }
+  .calc-board {
+    background: #f8fbff; border: 2px solid #cbd5e1; border-radius: 14px;
+    padding: 20px; max-width: 440px; margin: 0 auto 16px;
+  }
+  .col-grid {
+    display: grid; grid-template-columns: 46px repeat(3, 1fr);
+    gap: 8px; align-items: center; text-align: center;
+  }
+  .col-hdr {
+    font-size: 12px; font-weight: 800; letter-spacing: 0.5px;
+    padding: 4px; border-radius: 6px;
+  }
+  .col-c { background: #dbeafe; color: #1e40af; }
+  .col-d { background: #dcfce7; color: #166534; }
+  .col-u { background: #fef3c7; color: #92400e; }
+  .aux-input {
+    width: 100%; height: 36px; text-align: center; font-size: 15px; font-weight: 700;
+    border: 2px dashed #94a3b8; border-radius: 8px; background: #fffbeb; color: #b45309;
+  }
+  .digit-cell {
+    height: 48px; display: grid; place-items: center; position: relative;
+    font-size: 28px; font-weight: 800; background: #fff;
+    border: 1px solid #e2e8f0; border-radius: 8px; cursor: pointer;
+    user-select: none;
+  }
+  .digit-cell.crossed {
+    color: #94a3b8; text-decoration: line-through; text-decoration-thickness: 3px;
+    text-decoration-color: #dc2626; background: #fef2f2; border-color: #fca5a5;
+  }
+  .op-symbol { font-size: 28px; font-weight: 800; color: var(--blue); }
+  .divider { grid-column: 1 / -1; height: 4px; background: var(--navy); border-radius: 2px; margin: 4px 0; }
+  .ans-input {
+    width: 100%; height: 52px; text-align: center; font-size: 26px; font-weight: 800;
+    border: 2px solid var(--blue); border-radius: 8px; background: #fff; color: var(--navy);
+  }
+  .helper-hint { font-size: 12px; color: var(--slate-500); text-align: center; margin-top: 8px; }
+  .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    border: none; border-radius: 8px; padding: 10px 16px;
+    font-size: 13.5px; font-weight: 700; cursor: pointer;
+  }
+  .btn-primary { background: var(--blue); color: #fff; }
+  .btn-secondary { background: var(--slate-100); color: var(--slate-700); border: 1px solid #cbd5e1; }
+  .btn-teal { background: var(--teal); color: #fff; }
+  .step-log {
+    max-height: 310px; overflow-y: auto; border: 1px solid var(--slate-200);
+    border-radius: 8px; font-size: 12.5px;
+  }
+  .step-log table, .data-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .step-log th, .data-table th {
+    background: var(--slate-100); color: var(--slate-700); text-align: left;
+    padding: 8px 10px; border-bottom: 1px solid var(--slate-200); font-weight: 700;
+  }
+  .step-log td, .data-table td {
+    padding: 7px 10px; border-bottom: 1px solid var(--slate-100);
+  }
+  .status-box {
+    border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; border: 1px solid;
+  }
+  .status-error { background: var(--amber-light); border-color: #f59e0b; color: #78350f; }
+  .status-ok { background: var(--green-light); border-color: #22c55e; color: #14532d; }
+  .status-amb { background: var(--blue-light); border-color: #60a5fa; color: #1e3a8a; }
+  .feedback-card {
+    background: #f0fdfa; border: 2px solid var(--teal); border-radius: 12px;
+    padding: 16px; margin-top: 12px;
+  }
+  .feedback-card .fb-title { font-weight: 800; color: var(--teal); font-size: 13px; text-transform: uppercase; letter-spacing: 0.4px; }
+  .feedback-card .fb-msg { font-size: 16px; font-weight: 600; color: var(--slate-900); margin: 8px 0 4px; }
+  .tag {
+    display: inline-block; padding: 2px 8px; border-radius: 999px;
+    font-size: 11px; font-weight: 700;
+  }
+  .tag-must { background: #fee2e2; color: #991b1b; }
+  .tag-ok { background: #dcfce7; color: #166534; }
+  .tag-blue { background: #dbeafe; color: #1e40af; }
+  .tag-amber { background: #fef3c7; color: #92400e; }
+  .blind-mask {
+    background: #1e293b; color: #e2e8f0; padding: 14px; border-radius: 10px;
+    text-align: center; font-size: 13px; margin-top: 12px;
+  }
+  .kpi-card {
+    background: var(--white); border: 1px solid var(--slate-200);
+    border-radius: 10px; padding: 14px; text-align: center;
+  }
+  .kpi-val { font-size: 26px; font-weight: 800; color: var(--blue); }
+  .kpi-lbl { font-size: 12px; color: var(--slate-500); margin-top: 2px; }
+  .radio-list label {
+    display: block; padding: 8px 10px; margin-bottom: 6px;
+    border: 1px solid var(--slate-200); border-radius: 8px; cursor: pointer; font-size: 13px;
+  }
+  .radio-list label:hover { background: var(--blue-light); }
+  .notice-sim {
+    background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af;
+    border-radius: 8px; padding: 10px 14px; font-size: 12.5px; margin-bottom: 14px;
+  }
+  footer {
+    text-align: center; font-size: 12px; color: var(--slate-500);
+    padding: 16px; border-top: 1px solid var(--slate-200); background: var(--white);
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="brand-badge">±</div>
+    <div>
+      <h1>DiagnoMat 3.º EGB — Diagnóstico de Errores Procedimentales</h1>
+      <p>Prototipo navegable · Anteproyecto UIC I (G04 · Luis Alfredo Anchundia Cruz · UPSE)</p>
+    </div>
+  </div>
+  <div class="header-right">
+    <span class="pill">Catálogo v1.0 (5 reglas)</span>
+    <span class="pill">Rol activo: Docente / Autor</span>
+    <button class="btn-contrast" onclick="document.body.classList.toggle('high-contrast')">Alto contraste (RF-10)</button>
+  </div>
+</header>
+
+<nav>
+  <button class="active" data-tab="p1" onclick="showTab('p1')">1. Cuadrícula de pasos <span class="badge-req">RF-01 · RF-02</span></button>
+  <button data-tab="p2" onclick="showTab('p2')">2. Diagnóstico y retroalimentación <span class="badge-req">RF-03..05</span></button>
+  <button data-tab="p3" onclick="showTab('p3')">3. Revisión docente ciega <span class="badge-req">RF-06</span></button>
+  <button data-tab="p4" onclick="showTab('p4')">4. Concordancia, catálogo y auditoría <span class="badge-req">RF-07..09</span></button>
+</nav>
+
+<main>
+  <!-- PANTALLA 1 -->
+  <section id="p1" class="screen active">
+    <div class="screen-banner">
+      <div>
+        <h2>P1. Cuadrícula de resolución por columnas y captura cronológica de pasos</h2>
+        <p>Módulo M1 · Resuelve H1 (falta de registro del procedimiento intermedio) · Tareas TO-BE 1 y 2</p>
+      </div>
+      <span class="tag tag-must">Prioridad Must</span>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Ejercicio de 3.º EGB (0–999) <span class="tag tag-blue" id="ex-code">CASO-DEV-014</span></h3>
+        <div class="preset-bar">
+          <button class="preset-btn selected" onclick="loadExercise(0, this)">52 − 38 (Resta c/préstamo)</button>
+          <button class="preset-btn" onclick="loadExercise(1, this)">47 + 36 (Suma c/llevada)</button>
+          <button class="preset-btn" onclick="loadExercise(2, this)">302 − 148 (Cero intermedio)</button>
+          <button class="preset-btn" onclick="loadExercise(3, this)">125 + 143 (Sin reagrupación)</button>
+        </div>
+
+        <div class="calc-board">
+          <div class="col-grid">
+            <div></div>
+            <div class="col-hdr col-c">Centenas (C)</div>
+            <div class="col-hdr col-d">Decenas (D)</div>
+            <div class="col-hdr col-u">Unidades (U)</div>
+
+            <div style="font-size:11px;color:#64748b;font-weight:700;">Aux.</div>
+            <input id="aux-c" class="aux-input" maxlength="2" placeholder="·" oninput="logAction('C','marca_auxiliar',this.value)" />
+            <input id="aux-d" class="aux-input" maxlength="2" placeholder="·" oninput="logAction('D','marca_auxiliar',this.value)" />
+            <input id="aux-u" class="aux-input" maxlength="2" placeholder="·" oninput="logAction('U','marca_auxiliar',this.value)" />
+
+            <div></div>
+            <div id="a-c" class="digit-cell" title="Clic para tachar si presta" onclick="toggleCross('a-c','C')">0</div>
+            <div id="a-d" class="digit-cell" title="Clic para tachar si presta" onclick="toggleCross('a-d','D')">5</div>
+            <div id="a-u" class="digit-cell" title="Clic para tachar si presta" onclick="toggleCross('a-u','U')">2</div>
+
+            <div id="op-sym" class="op-symbol">−</div>
+            <div id="b-c" class="digit-cell" style="cursor:default;">0</div>
+            <div id="b-d" class="digit-cell" style="cursor:default;">3</div>
+            <div id="b-u" class="digit-cell" style="cursor:default;">8</div>
+
+            <div class="divider"></div>
+
+            <div style="font-size:11px;color:#64748b;font-weight:700;">Resp.</div>
+            <input id="r-c" class="ans-input" maxlength="2" placeholder="" oninput="logAction('C','digito_resultado',this.value)" />
+            <input id="r-d" class="ans-input" maxlength="2" placeholder="" oninput="logAction('D','digito_resultado',this.value)" />
+            <input id="r-u" class="ans-input" maxlength="2" placeholder="" oninput="logAction('U','digito_resultado',this.value)" />
+          </div>
+          <div class="helper-hint">Haz clic en un dígito superior para marcar tachado por préstamo · Escribe llevadas/préstamos en la fila Aux.</div>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-secondary" onclick="simulateErrorE1()">Simular error E1 (52−38=24)</button>
+          <button class="btn btn-secondary" onclick="simulateErrorE2()">Simular error E2 (52−38=26)</button>
+          <button class="btn btn-primary" onclick="evaluateAndGo()">Guardar intento y diagnosticar →</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Registro cronológico de pasos (RF-02) <span class="tag tag-ok" id="step-count">3 pasos</span></h3>
+        <div class="step-log">
+          <table>
+            <thead><tr><th>#</th><th>Tiempo</th><th>Col.</th><th>Tipo de acción</th><th>Valor</th></tr></thead>
+            <tbody id="step-tbody"></tbody>
+          </table>
+        </div>
+        <div style="margin-top:12px;font-size:12.5px;color:var(--slate-700);background:var(--slate-100);padding:10px 12px;border-radius:8px;">
+          <strong>Evidencia capturada:</strong> Cada interacción se persiste en <code>PasoResolucion</code> antes de invocar el motor determinista, evitando perder llevadas, préstamos o tachados intermedios.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANTALLA 2 -->
+  <section id="p2" class="screen">
+    <div class="screen-banner">
+      <div>
+        <h2>P2. Resultado del motor de diagnóstico y retroalimentación orientada al proceso</h2>
+        <p>Módulo M2 · Resuelve H2, H3 y H4 · Salida tripartita verificable (Patrón E1–E5 / Sin error / Ambiguo / No clasificado)</p>
+      </div>
+      <span class="tag tag-must">Prioridad Must</span>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Dictamen del motor determinista (RF-03 · RF-04) <span class="tag tag-blue">Latencia: 14 ms (&lt; 300 ms)</span></h3>
+        <div id="diag-status" class="status-box status-error">
+          <div style="font-size:12px;font-weight:800;text-transform:uppercase;">Salida: PATRÓN IDENTIFICADO · Regla R-E1 (Catálogo v1.0)</div>
+          <div style="font-size:18px;font-weight:800;margin-top:4px;">E1 — Préstamo sin descuento en la columna de las decenas</div>
+          <div style="font-size:13px;margin-top:4px;">Operación: <strong>52 − 38</strong> · Respuesta registrada: <strong>24</strong> (esperada por algoritmo estándar: 14)</div>
+        </div>
+
+        <h3 style="margin-top:14px;">Evidencia de pasos que sustenta la regla</h3>
+        <table class="data-table">
+          <thead><tr><th>Paso</th><th>Columna</th><th>Acción observada</th><th>Condición activada</th></tr></thead>
+          <tbody id="diag-evidence">
+            <tr><td>1</td><td>Unidades (U)</td><td>Aux = <code>+10</code>, Resultado U = <code>4</code></td><td>Reagrupación 12 − 8 = 4 confirmada</td></tr>
+            <tr><td>2</td><td>Decenas (D)</td><td>Sin tachado en dígito <code>5</code></td><td>No se descontó la decena prestada</td></tr>
+            <tr><td>3</td><td>Decenas (D)</td><td>Resultado D = <code>2</code> (5 − 3)</td><td>Coincide unívocamente con regla <strong>R-E1</strong></td></tr>
+          </tbody>
+        </table>
+
+        <div class="feedback-card">
+          <div class="fb-title">Retroalimentación aprobada por docentes (RF-05)</div>
+          <div id="fb-text" class="fb-msg">«Cambiaste una decena por diez unidades en la columna de las unidades. Revisa cuántas decenas quedan en la columna siguiente antes de restar.»</div>
+          <div style="font-size:12px;color:var(--slate-500);">Criterios aplicados: señala un paso observable · no revela la respuesta (14) · tono neutro sin etiquetar al estudiante.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Control de salidas seguras (H3 · RF-04)</h3>
+        <p style="font-size:13px;color:var(--slate-700);margin-top:0;">Prueba cómo el motor evita forzar diagnósticos cuando la evidencia es insuficiente o corresponde a una estrategia válida no modelada:</p>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;">
+          <button class="btn btn-secondary" onclick="showScenario('E1')">Ver caso E1: Préstamo sin descuento (Patrón confirmado)</button>
+          <button class="btn btn-secondary" onclick="showScenario('AMBIGUO')">Ver caso AMBIGUO: Pasos omitidos compatibles con 2 reglas</button>
+          <button class="btn btn-secondary" onclick="showScenario('NO_CLASIFICADO')">Ver caso NO CLASIFICADO: Estrategia válida alternativa</button>
+          <button class="btn btn-secondary" onclick="showScenario('SIN_ERROR')">Ver caso SIN ERROR: Procedimiento y resultado correctos</button>
+        </div>
+        <div style="background:var(--slate-100);border-radius:8px;padding:12px;font-size:12.5px;">
+          <strong>Trazabilidad técnica (RNF-03):</strong>
+          <ul style="margin:6px 0 0 18px;padding:0;">
+            <li>Estrategia de operación: <code>SubtractionStrategy</code> (desacoplada)</li>
+            <li>Versión del catálogo: <code>v1.0.0-draft</code></li>
+            <li>ID de intento anónimo: <code>INT-2026-0042</code> (sin datos de menores)</li>
+          </ul>
+        </div>
+        <div style="margin-top:14px;">
+          <button class="btn btn-teal" style="width:100%;" onclick="showTab('p3')">Ir a vista de revisión docente ciega →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANTALLA 3 -->
+  <section id="p3" class="screen">
+    <div class="screen-banner">
+      <div>
+        <h2>P3. Consola de revisión docente independiente (modo ciego)</h2>
+        <p>Módulo M3 · Resuelve H5 · Permite construir la clasificación de referencia sin sesgo del diagnóstico automático</p>
+      </div>
+      <span class="tag tag-must">Prioridad Must</span>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Intento asignado: <code>INT-2026-0042</code> <span class="tag tag-amber">Conjunto: Evaluación (60 %)</span></h3>
+        <p style="font-size:13px;color:var(--slate-700);margin-top:0;">Evaluador autenticado: <strong>DOC-01</strong> (Docente de 3.º EGB · participación voluntaria codificada)</p>
+        <div style="display:flex;gap:18px;align-items:center;background:#f8fafc;border:1px solid var(--slate-200);border-radius:10px;padding:14px;margin-bottom:12px;">
+          <div style="font-family:monospace;font-size:22px;font-weight:800;line-height:1.25;background:#fff;padding:10px 18px;border:1px solid #cbd5e1;border-radius:8px;text-align:right;">
+            <div style="font-size:12px;color:#b45309;">&nbsp;&nbsp;+10</div>
+            <div>&nbsp;5 2</div>
+            <div>−3 8</div>
+            <div style="border-top:2px solid #0f172a;">&nbsp;2 4</div>
+          </div>
+          <div style="font-size:12.5px;color:var(--slate-700);">
+            <strong>Secuencia registrada:</strong><br/>
+            1. (00:04) Col. U · Auxiliar: <code>+10</code><br/>
+            2. (00:09) Col. U · Dígito resultado: <code>4</code><br/>
+            3. (00:14) Col. D · Dígito resultado: <code>2</code> <em>(sin tachar el 5)</em>
+          </div>
+        </div>
+
+        <div id="blind-box" class="blind-mask">
+          🔒 <strong>Diagnóstico automático oculto (modo ciego activo)</strong><br/>
+          <span style="font-size:12px;color:#94a3b8;">Se desbloquea únicamente después de guardar tu clasificación independiente según la rúbrica (RF-06).</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Clasificación según rúbrica común (Anexo A)</h3>
+        <div class="radio-list">
+          <label><input type="radio" name="doc-class" value="E1" checked /> <strong>E1:</strong> Préstamo sin descuento en la columna que presta</label>
+          <label><input type="radio" name="doc-class" value="E2" /> <strong>E2:</strong> Resta del dígito menor al mayor</label>
+          <label><input type="radio" name="doc-class" value="E3" /> <strong>E3:</strong> Omisión de la llevada en la suma</label>
+          <label><input type="radio" name="doc-class" value="E4" /> <strong>E4:</strong> Escritura completa de la suma parcial por columna</label>
+          <label><input type="radio" name="doc-class" value="E5" /> <strong>E5:</strong> Préstamo erróneo a través de cero</label>
+          <label><input type="radio" name="doc-class" value="SIN_ERROR" /> <strong>Sin error</strong> / <strong>Ambiguo</strong> / <strong>No clasificado</strong></label>
+        </div>
+        <textarea id="doc-note" rows="2" style="width:100%;margin-top:6px;padding:8px;border:1px solid #cbd5e1;border-radius:8px;font-family:inherit;font-size:12.5px;" placeholder="Observación docente opcional sobre la evidencia o texto de retroalimentación...">Se observa claramente el +10 en unidades sin tachado ni descuento en decenas.</textarea>
+        <div style="margin-top:10px;display:flex;gap:10px;">
+          <button class="btn btn-primary" onclick="saveTeacherClass()">Guardar clasificación docente y revelar comparación</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANTALLA 4 -->
+  <section id="p4" class="screen">
+    <div class="screen-banner">
+      <div>
+        <h2>P4. Tablero de concordancia (matriz de confusión), catálogo versionado y auditoría</h2>
+        <p>Módulos M3 y M4 · Resuelve H5 y H6 · Exportación CSV/JSON de métricas (RF-07) y control de versiones/roles (RF-09)</p>
+      </div>
+      <span class="tag tag-must">Prioridad Must</span>
+    </div>
+    <div class="notice-sim">
+      <strong>Nota de transparencia metodológica:</strong> Los valores mostrados abajo corresponden a un <em>lote sintético de prueba técnica del prototipo</em> (n = 30 casos de verificación interna) para demostrar el cálculo de métricas y exportación; los resultados definitivos se calcularán con el banco de ~180 resoluciones revisadas por docentes de 3.º EGB.
+    </div>
+    <div class="grid-3" style="margin-bottom:16px;">
+      <div class="kpi-card"><div class="kpi-val">0,86</div><div class="kpi-lbl">Kappa de Cohen (umbral ≥ 0,70)</div></div>
+      <div class="kpi-card"><div class="kpi-val">90,0 %</div><div class="kpi-lbl">Acuerdo observado (27 / 30)</div></div>
+      <div class="kpi-card"><div class="kpi-val">0 / 6</div><div class="kpi-lbl">Procedimientos válidos marcados como error</div></div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Matriz de confusión (Sistema vs. Referencia) <button class="btn btn-secondary" style="padding:5px 10px;font-size:12px;" onclick="exportCSV()">Exportar CSV (RF-07)</button></h3>
+        <table class="data-table">
+          <thead><tr><th>Ref. \ Sist.</th><th>E1</th><th>E2</th><th>E3</th><th>E4</th><th>E5</th><th>Sin err.</th><th>Amb./NC</th></tr></thead>
+          <tbody>
+            <tr><td><strong>E1</strong></td><td style="background:#dcfce7;font-weight:700;">5</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+            <tr><td><strong>E2</strong></td><td>0</td><td style="background:#dcfce7;font-weight:700;">5</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+            <tr><td><strong>E3</strong></td><td>0</td><td>0</td><td style="background:#dcfce7;font-weight:700;">4</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+            <tr><td><strong>E4</strong></td><td>0</td><td>0</td><td>0</td><td style="background:#dcfce7;font-weight:700;">4</td><td>0</td><td>0</td><td>0</td></tr>
+            <tr><td><strong>E5</strong></td><td>1</td><td>0</td><td>0</td><td>0</td><td style="background:#dcfce7;font-weight:700;">3</td><td>0</td><td>1</td></tr>
+            <tr><td><strong>Sin error</strong></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td style="background:#dcfce7;font-weight:700;">6</td><td>0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h3>Catálogo versionado y bitácora de auditoría (M4 · RF-09)</h3>
+        <table class="data-table">
+          <thead><tr><th>Fecha/Hora</th><th>Actor</th><th>Acción</th><th>Objeto</th></tr></thead>
+          <tbody>
+            <tr><td>07/12 19:10</td><td><code>ADM-01</code></td><td>Publicó versión</td><td>Catálogo <code>v1.0</code> (5 reglas)</td></tr>
+            <tr><td>07/12 19:14</td><td><code>ADM-01</code></td><td>Bloqueó partición</td><td>Dev 40 % / Eval 60 %</td></tr>
+            <tr><td>07/12 19:22</td><td><code>DOC-01</code></td><td>Clasificación ciega</td><td><code>INT-2026-0042 → E1</code></td></tr>
+            <tr><td>07/12 19:25</td><td><code>ADM-01</code></td><td>Verificación LOPDP</td><td>0 campos PII de menores</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  DiagnoMat 3.º EGB · Prototipo navegable de alta fidelidad para Anexo I (U2_03) · Luis Alfredo Anchundia Cruz (G04) · Carrera de Software · UPSE
+</footer>
+
+<script>
+const exercises = [
+  { code: 'CASO-DEV-014', op: '−', a: ['0','5','2'], b: ['0','3','8'] },
+  { code: 'CASO-DEV-021', op: '+', a: ['0','4','7'], b: ['0','3','6'] },
+  { code: 'CASO-DEV-033', op: '−', a: ['3','0','2'], b: ['1','4','8'] },
+  { code: 'CASO-DEV-005', op: '+', a: ['1','2','5'], b: ['1','4','3'] }
+];
+let currentEx = 0;
+let steps = [
+  { t: '00:04', col: 'U', type: 'marca_auxiliar', val: '+10' },
+  { t: '00:09', col: 'U', type: 'digito_resultado', val: '4' },
+  { t: '00:14', col: 'D', type: 'digito_resultado', val: '2' }
+];
+let startTime = Date.now();
+
+function showTab(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelector(`nav button[data-tab="${id}"]`).classList.add('active');
+}
+
+function renderSteps() {
+  const tb = document.getElementById('step-tbody');
+  tb.innerHTML = steps.map((s, i) => `<tr><td>${i+1}</td><td>${s.t}</td><td><strong>${s.col}</strong></td><td>${s.type}</td><td><code>${s.val}</code></td></tr>`).join('');
+  document.getElementById('step-count').textContent = `${steps.length} pasos`;
+}
+
+function logAction(col, type, val) {
+  if (!val) return;
+  const sec = Math.max(1, Math.round((Date.now() - startTime) / 1000));
+  const mm = String(Math.floor(sec / 60)).padStart(2, '0');
+  const ss = String(sec % 60).padStart(2, '0');
+  steps.push({ t: `${mm}:${ss}`, col, type, val });
+  renderSteps();
+}
+
+function toggleCross(id, col) {
+  const el = document.getElementById(id);
+  el.classList.toggle('crossed');
+  logAction(col, el.classList.contains('crossed') ? 'tachado_prestamo' : 'quitar_tachado', el.textContent);
+}
+
+function loadExercise(idx, btn) {
+  currentEx = idx;
+  const ex = exercises[idx];
+  document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('selected'));
+  if (btn) btn.classList.add('selected');
+  document.getElementById('ex-code').textContent = ex.code;
+  document.getElementById('op-sym').textContent = ex.op;
+  ['c','d','u'].forEach((k, i) => {
+    const ae = document.getElementById('a-'+k);
+    ae.textContent = ex.a[i]; ae.classList.remove('crossed');
+    document.getElementById('b-'+k).textContent = ex.b[i];
+    document.getElementById('aux-'+k).value = '';
+    document.getElementById('r-'+k).value = '';
+  });
+  steps = []; startTime = Date.now(); renderSteps();
+}
+
+function simulateErrorE1() {
+  loadExercise(0, document.querySelectorAll('.preset-btn')[0]);
+  document.getElementById('aux-u').value = '+10';
+  document.getElementById('r-u').value = '4';
+  document.getElementById('r-d').value = '2';
+  steps = [
+    { t: '00:04', col: 'U', type: 'marca_auxiliar', val: '+10' },
+    { t: '00:09', col: 'U', type: 'digito_resultado', val: '4' },
+    { t: '00:14', col: 'D', type: 'digito_resultado', val: '2' }
+  ];
+  renderSteps();
+}
+
+function simulateErrorE2() {
+  loadExercise(0, document.querySelectorAll('.preset-btn')[0]);
+  document.getElementById('r-u').value = '6';
+  document.getElementById('r-d').value = '2';
+  steps = [
+    { t: '00:05', col: 'U', type: 'digito_resultado', val: '6' },
+    { t: '00:11', col: 'D', type: 'digito_resultado', val: '2' }
+  ];
+  renderSteps();
+}
+
+function evaluateAndGo() {
+  const ru = document.getElementById('r-u').value;
+  const rd = document.getElementById('r-d').value;
+  if (currentEx === 0 && ru === '6' && rd === '2') {
+    showScenario('E2');
+  } else if (currentEx === 0 && ru === '4' && rd === '1') {
+    showScenario('SIN_ERROR');
+  } else {
+    showScenario('E1');
+  }
+  showTab('p2');
+}
+
+function showScenario(kind) {
+  const box = document.getElementById('diag-status');
+  const ev = document.getElementById('diag-evidence');
+  const fb = document.getElementById('fb-text');
+  if (kind === 'E1') {
+    box.className = 'status-box status-error';
+    box.innerHTML = '<div style="font-size:12px;font-weight:800;">SALIDA: PATRÓN IDENTIFICADO · Regla R-E1 (Catálogo v1.0)</div><div style="font-size:18px;font-weight:800;margin-top:4px;">E1 — Préstamo sin descuento en la columna de las decenas</div><div style="font-size:13px;margin-top:4px;">Operación: <strong>52 − 38</strong> · Respuesta registrada: <strong>24</strong></div>';
+    ev.innerHTML = '<tr><td>1</td><td>Unidades (U)</td><td>Aux = <code>+10</code>, Resultado U = <code>4</code></td><td>Reagrupación 12 − 8 = 4 confirmada</td></tr><tr><td>2</td><td>Decenas (D)</td><td>Sin tachado en dígito <code>5</code></td><td>No se descontó la decena prestada</td></tr><tr><td>3</td><td>Decenas (D)</td><td>Resultado D = <code>2</code> (5 − 3)</td><td>Coincide unívocamente con regla <strong>R-E1</strong></td></tr>';
+    fb.textContent = '«Cambiaste una decena por diez unidades en la columna de las unidades. Revisa cuántas decenas quedan en la columna siguiente antes de restar.»';
+  } else if (kind === 'E2') {
+    box.className = 'status-box status-error';
+    box.innerHTML = '<div style="font-size:12px;font-weight:800;">SALIDA: PATRÓN IDENTIFICADO · Regla R-E2 (Catálogo v1.0)</div><div style="font-size:18px;font-weight:800;margin-top:4px;">E2 — Resta del dígito menor al mayor en unidades</div><div style="font-size:13px;margin-top:4px;">Operación: <strong>52 − 38</strong> · Respuesta registrada: <strong>26</strong></div>';
+    ev.innerHTML = '<tr><td>1</td><td>Unidades (U)</td><td>Sin marca de préstamo; Resultado U = <code>6</code></td><td>Se calculó |2 − 8| = 6 sin reagrupar</td></tr><tr><td>2</td><td>Decenas (D)</td><td>Resultado D = <code>2</code></td><td>Coincide unívocamente con regla <strong>R-E2</strong></td></tr>';
+    fb.textContent = '«En la columna de las unidades, el número de arriba (2) es menor que el de abajo (8). Revisa si necesitas desagrupar una decena antes de restar.»';
+  } else if (kind === 'AMBIGUO') {
+    box.className = 'status-box status-amb';
+    box.innerHTML = '<div style="font-size:12px;font-weight:800;">SALIDA: CASO AMBIGUO · Control RF-04</div><div style="font-size:18px;font-weight:800;margin-top:4px;">Ambiguo — Múltiples reglas compatibles sin evidencia de pasos intermedios</div><div style="font-size:13px;margin-top:4px;">No se asigna una explicación forzada; el caso se deriva a revisión docente.</div>';
+    ev.innerHTML = '<tr><td>1</td><td>Todas</td><td>Solo se registró respuesta final sin marcas auxiliares</td><td>Reglas candidatas en conflicto: R-E1 y error aritmético elemental</td></tr>';
+    fb.textContent = '«No hay suficientes pasos registrados para señalar un único punto de revisión. Intenta anotar tus cambios en la fila auxiliar o revísalo con tu docente.»';
+  } else if (kind === 'NO_CLASIFICADO') {
+    box.className = 'status-box status-amb';
+    box.innerHTML = '<div style="font-size:12px;font-weight:800;">SALIDA: NO CLASIFICADO · Control RF-04</div><div style="font-size:18px;font-weight:800;margin-top:4px;">Procedimiento válido alternativo no modelado en el catálogo</div><div style="font-size:13px;margin-top:4px;">Resultado correcto por descomposición mental; no se etiqueta como error (Hickendorff et al. [9]).</div>';
+    ev.innerHTML = '<tr><td>1</td><td>D / U</td><td>Respuesta final correcta sin marcas de reagrupación escrita</td><td>Evita falso positivo sobre estrategia válida</td></tr>';
+    fb.textContent = '«Tu resultado coincide con el valor esperado. El sistema solo revisa el algoritmo escrito por columnas cuando se registran los pasos.»';
+  } else {
+    box.className = 'status-box status-ok';
+    box.innerHTML = '<div style="font-size:12px;font-weight:800;">SALIDA: SIN ERROR · Validación completa</div><div style="font-size:18px;font-weight:800;margin-top:4px;">Procedimiento y resultado coherentes con el algoritmo por columnas</div><div style="font-size:13px;margin-top:4px;">Operación: <strong>52 − 38 = 14</strong> con préstamo y descuento registrados.</div>';
+    ev.innerHTML = '<tr><td>1</td><td>D → U</td><td>Tachado en 5 (→4) y +10 en U</td><td>Reagrupación correctamente registrada</td></tr><tr><td>2</td><td>U, D</td><td>Resultados U=4, D=1</td><td>Sin desviaciones del catálogo</td></tr>';
+    fb.textContent = '«Registraste la reagrupación y descontaste la decena prestada correctamente en cada columna.»';
+  }
+}
+
+function saveTeacherClass() {
+  const chosen = document.querySelector('input[name="doc-class"]:checked').value;
+  const box = document.getElementById('blind-box');
+  box.style.background = '#dcfce7';
+  box.style.color = '#14532d';
+  box.style.border = '1px solid #22c55e';
+  box.innerHTML = `✅ <strong>Clasificación docente guardada (${chosen})</strong> — Comparación revelada:<br/>Diagnóstico del motor: <strong>E1 (Regla R-E1)</strong> · Estado: <strong>COINCIDENCIA EXACTA</strong>`;
+}
+
+function exportCSV() {
+  const csv = 'ref,E1,E2,E3,E4,E5,sin_error,amb_nc\nE1,5,0,0,0,0,0,0\nE2,0,5,0,0,0,0,0\nE3,0,0,4,0,0,0,1\nE4,0,0,0,4,0,0,0\nE5,1,0,0,0,3,0,1\nsin_error,0,0,0,0,0,6,0\n';
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'matriz_confusion_diagnomat_prueba.csv';
+  a.click();
+}
+
+// Initial state: prefill E1 demonstration on P1 so screenshot looks rich and realistic
+document.getElementById('aux-u').value = '+10';
+document.getElementById('r-u').value = '4';
+document.getElementById('r-d').value = '2';
+renderSteps();
+</script>
+</body>
+</html>
