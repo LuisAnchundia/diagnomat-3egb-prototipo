@@ -330,7 +330,7 @@
     </div>
     <div class="grid-2">
       <div class="card">
-        <h3>Dictamen del motor determinista (RF-03 · RF-04) <span class="tag tag-blue">Latencia: 14 ms (&lt; 300 ms)</span></h3>
+        <h3>Dictamen del motor determinista (RF-03 · RF-04) <span class="tag tag-blue">Meta propuesta: &lt; 300 ms</span></h3>
         <div id="diag-status" class="status-box status-error">
           <div style="font-size:12px;font-weight:800;text-transform:uppercase;">Salida: PATRÓN IDENTIFICADO · Regla R-E1 (Catálogo v1.0)</div>
           <div style="font-size:18px;font-weight:800;margin-top:4px;">E1 — Préstamo sin descuento en la columna de las decenas</div>
@@ -440,25 +440,25 @@
       <span class="tag tag-must">Prioridad Must</span>
     </div>
     <div class="notice-sim">
-      <strong>Nota de transparencia metodológica:</strong> Los valores mostrados abajo corresponden a un <em>lote sintético de prueba técnica del prototipo</em> (n = 30 casos de verificación interna) para demostrar el cálculo de métricas y exportación; los resultados definitivos se calcularán con el banco de ~180 resoluciones revisadas por docentes de 3.º EGB.
+      <strong>Estado del tablero:</strong> Sin resultados de campo registrados todavía. Esta pantalla muestra la estructura de la matriz de confusión, los indicadores de concordancia y la exportación CSV que se llenarán cuando se evalúe el banco de resoluciones revisado por docentes.
     </div>
     <div class="grid-3" style="margin-bottom:16px;">
-      <div class="kpi-card"><div class="kpi-val">0,86</div><div class="kpi-lbl">Kappa de Cohen (umbral ≥ 0,70)</div></div>
-      <div class="kpi-card"><div class="kpi-val">90,0 %</div><div class="kpi-lbl">Acuerdo observado (27 / 30)</div></div>
-      <div class="kpi-card"><div class="kpi-val">0 / 6</div><div class="kpi-lbl">Procedimientos válidos marcados como error</div></div>
+      <div class="kpi-card"><div class="kpi-val">—</div><div class="kpi-lbl">Kappa de Cohen (meta propuesta ≥ 0,70)</div></div>
+      <div class="kpi-card"><div class="kpi-val">—</div><div class="kpi-lbl">Acuerdo observado (0 / n casos)</div></div>
+      <div class="kpi-card"><div class="kpi-val">—</div><div class="kpi-lbl">Procedimientos válidos marcados como error</div></div>
     </div>
     <div class="grid-2">
       <div class="card">
-        <h3>Matriz de confusión (Sistema vs. Referencia) <button class="btn btn-secondary" style="padding:5px 10px;font-size:12px;" onclick="exportCSV()">Exportar CSV (RF-07)</button></h3>
+        <h3>Matriz de confusión (Sistema vs. Referencia) <button class="btn btn-secondary" style="padding:5px 10px;font-size:12px;" onclick="exportCSV()">Exportar plantilla CSV (RF-07)</button></h3>
         <table class="data-table">
           <thead><tr><th>Ref. \ Sist.</th><th>E1</th><th>E2</th><th>E3</th><th>E4</th><th>E5</th><th>Sin err.</th><th>Amb./NC</th></tr></thead>
           <tbody>
-            <tr><td><strong>E1</strong></td><td style="background:#dcfce7;font-weight:700;">5</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-            <tr><td><strong>E2</strong></td><td>0</td><td style="background:#dcfce7;font-weight:700;">5</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-            <tr><td><strong>E3</strong></td><td>0</td><td>0</td><td style="background:#dcfce7;font-weight:700;">4</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
-            <tr><td><strong>E4</strong></td><td>0</td><td>0</td><td>0</td><td style="background:#dcfce7;font-weight:700;">4</td><td>0</td><td>0</td><td>0</td></tr>
-            <tr><td><strong>E5</strong></td><td>1</td><td>0</td><td>0</td><td>0</td><td style="background:#dcfce7;font-weight:700;">3</td><td>0</td><td>1</td></tr>
-            <tr><td><strong>Sin error</strong></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td style="background:#dcfce7;font-weight:700;">6</td><td>0</td></tr>
+            <tr><td><strong>E1</strong></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+            <tr><td><strong>E2</strong></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+            <tr><td><strong>E3</strong></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+            <tr><td><strong>E4</strong></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+            <tr><td><strong>E5</strong></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+            <tr><td><strong>Sin error</strong></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
           </tbody>
         </table>
       </div>
@@ -467,10 +467,10 @@
         <table class="data-table">
           <thead><tr><th>Fecha/Hora</th><th>Actor</th><th>Acción</th><th>Objeto</th></tr></thead>
           <tbody>
-            <tr><td>07/12 19:10</td><td><code>ADM-01</code></td><td>Publicó versión</td><td>Catálogo <code>v1.0</code> (5 reglas)</td></tr>
-            <tr><td>07/12 19:14</td><td><code>ADM-01</code></td><td>Bloqueó partición</td><td>Dev 40 % / Eval 60 %</td></tr>
-            <tr><td>07/12 19:22</td><td><code>DOC-01</code></td><td>Clasificación ciega</td><td><code>INT-2026-0042 → E1</code></td></tr>
-            <tr><td>07/12 19:25</td><td><code>ADM-01</code></td><td>Verificación LOPDP</td><td>0 campos PII de menores</td></tr>
+            <tr><td>Pendiente</td><td><code>ADM-01</code></td><td>Publicar versión</td><td>Catálogo candidato <code>v1.0</code></td></tr>
+            <tr><td>Pendiente</td><td><code>ADM-01</code></td><td>Dividir banco</td><td>Desarrollo (40 %) / Evaluación (60 %)</td></tr>
+            <tr><td>Pendiente</td><td><code>DOC-01</code></td><td>Clasificación ciega</td><td>Casos del conjunto de evaluación</td></tr>
+            <tr><td>Verificado</td><td><code>ADM-01</code></td><td>Control de datos</td><td>Sin campos personales de menores</td></tr>
           </tbody>
         </table>
       </div>
@@ -621,11 +621,11 @@ function saveTeacherClass() {
 }
 
 function exportCSV() {
-  const csv = 'ref,E1,E2,E3,E4,E5,sin_error,amb_nc\nE1,5,0,0,0,0,0,0\nE2,0,5,0,0,0,0,0\nE3,0,0,4,0,0,0,1\nE4,0,0,0,4,0,0,0\nE5,1,0,0,0,3,0,1\nsin_error,0,0,0,0,0,6,0\n';
+  const csv = 'ref,E1,E2,E3,E4,E5,sin_error,amb_nc\nE1,0,0,0,0,0,0,0\nE2,0,0,0,0,0,0,0\nE3,0,0,0,0,0,0,0\nE4,0,0,0,0,0,0,0\nE5,0,0,0,0,0,0,0\nsin_error,0,0,0,0,0,0,0\n';
   const blob = new Blob([csv], { type: 'text/csv' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'matriz_confusion_diagnomat_prueba.csv';
+  a.download = 'plantilla_matriz_confusion_diagnomat.csv';
   a.click();
 }
 
