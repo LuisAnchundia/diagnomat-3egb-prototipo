@@ -334,7 +334,7 @@
         <div id="diag-status" class="status-box status-error">
           <div style="font-size:12px;font-weight:800;text-transform:uppercase;">Salida: PATRÓN IDENTIFICADO · Regla R-E1 (Catálogo v1.0)</div>
           <div style="font-size:18px;font-weight:800;margin-top:4px;">E1 — Préstamo sin descuento en la columna de las decenas</div>
-          <div style="font-size:13px;margin-top:4px;">Operación: <strong>52 − 38</strong> · Respuesta registrada: <strong>24</strong> (esperada por algoritmo estándar: 14)</div>
+          <div style="font-size:13px;margin-top:4px;">Operación: <strong>52 − 38</strong> · Respuesta registrada: <strong>24</strong></div>
         </div>
 
         <h3 style="margin-top:14px;">Evidencia de pasos que sustenta la regla</h3>
@@ -350,7 +350,7 @@
         <div class="feedback-card">
           <div class="fb-title">Retroalimentación aprobada por docentes (RF-05)</div>
           <div id="fb-text" class="fb-msg">«Cambiaste una decena por diez unidades en la columna de las unidades. Revisa cuántas decenas quedan en la columna siguiente antes de restar.»</div>
-          <div style="font-size:12px;color:var(--slate-500);">Criterios aplicados: señala un paso observable · no revela la respuesta (14) · tono neutro sin etiquetar al estudiante.</div>
+          <div style="font-size:12px;color:var(--slate-500);">Criterios aplicados: señala un paso observable · no revela la respuesta · tono neutro sin etiquetar al estudiante.</div>
         </div>
       </div>
 
@@ -415,14 +415,16 @@
       <div class="card">
         <h3>Clasificación según rúbrica común (Anexo A)</h3>
         <div class="radio-list">
-          <label><input type="radio" name="doc-class" value="E1" checked /> <strong>E1:</strong> Préstamo sin descuento en la columna que presta</label>
+          <label><input type="radio" name="doc-class" value="E1" /> <strong>E1:</strong> Préstamo sin descuento en la columna que presta</label>
           <label><input type="radio" name="doc-class" value="E2" /> <strong>E2:</strong> Resta del dígito menor al mayor</label>
           <label><input type="radio" name="doc-class" value="E3" /> <strong>E3:</strong> Omisión de la llevada en la suma</label>
           <label><input type="radio" name="doc-class" value="E4" /> <strong>E4:</strong> Escritura completa de la suma parcial por columna</label>
           <label><input type="radio" name="doc-class" value="E5" /> <strong>E5:</strong> Préstamo erróneo a través de cero</label>
-          <label><input type="radio" name="doc-class" value="SIN_ERROR" /> <strong>Sin error</strong> / <strong>Ambiguo</strong> / <strong>No clasificado</strong></label>
+          <label><input type="radio" name="doc-class" value="SIN_ERROR" /> <strong>Sin error</strong></label>
+          <label><input type="radio" name="doc-class" value="AMBIGUO" /> <strong>Ambiguo</strong></label>
+          <label><input type="radio" name="doc-class" value="NO_CLASIFICADO" /> <strong>No clasificado</strong></label>
         </div>
-        <textarea id="doc-note" rows="2" style="width:100%;margin-top:6px;padding:8px;border:1px solid #cbd5e1;border-radius:8px;font-family:inherit;font-size:12.5px;" placeholder="Observación docente opcional sobre la evidencia o texto de retroalimentación...">Se observa claramente el +10 en unidades sin tachado ni descuento en decenas.</textarea>
+        <textarea id="doc-note" rows="2" style="width:100%;margin-top:6px;padding:8px;border:1px solid #cbd5e1;border-radius:8px;font-family:inherit;font-size:12.5px;" placeholder="Observación docente opcional sobre la evidencia o texto de retroalimentación..."></textarea>
         <div style="margin-top:10px;display:flex;gap:10px;">
           <button class="btn btn-primary" onclick="saveTeacherClass()">Guardar clasificación docente y revelar comparación</button>
         </div>
@@ -451,14 +453,16 @@
       <div class="card">
         <h3>Matriz de confusión (Sistema vs. Referencia) <button class="btn btn-secondary" style="padding:5px 10px;font-size:12px;" onclick="exportCSV()">Exportar plantilla CSV (RF-07)</button></h3>
         <table class="data-table">
-          <thead><tr><th>Ref. \ Sist.</th><th>E1</th><th>E2</th><th>E3</th><th>E4</th><th>E5</th><th>Sin err.</th><th>Amb./NC</th></tr></thead>
+          <thead><tr><th>Ref. \ Sist.</th><th>E1</th><th>E2</th><th>E3</th><th>E4</th><th>E5</th><th>Sin err.</th><th>Ambiguo</th><th>No clasif.</th></tr></thead>
           <tbody>
-            <tr><td><strong>E1</strong></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-            <tr><td><strong>E2</strong></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-            <tr><td><strong>E3</strong></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-            <tr><td><strong>E4</strong></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-            <tr><td><strong>E5</strong></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-            <tr><td><strong>Sin error</strong></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+            <tr><td><strong>E1</strong></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+            <tr><td><strong>E2</strong></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+            <tr><td><strong>E3</strong></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+            <tr><td><strong>E4</strong></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+            <tr><td><strong>E5</strong></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+            <tr><td><strong>Sin error</strong></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+            <tr><td><strong>Ambiguo</strong></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+            <tr><td><strong>No clasif.</strong></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
           </tbody>
         </table>
       </div>
@@ -605,23 +609,26 @@ function showScenario(kind) {
     fb.textContent = '«Tu resultado coincide con el valor esperado. El sistema solo revisa el algoritmo escrito por columnas cuando se registran los pasos.»';
   } else {
     box.className = 'status-box status-ok';
-    box.innerHTML = '<div style="font-size:12px;font-weight:800;">SALIDA: SIN ERROR · Validación completa</div><div style="font-size:18px;font-weight:800;margin-top:4px;">Procedimiento y resultado coherentes con el algoritmo por columnas</div><div style="font-size:13px;margin-top:4px;">Operación: <strong>52 − 38 = 14</strong> con préstamo y descuento registrados.</div>';
+    box.innerHTML = '<div style="font-size:12px;font-weight:800;">SALIDA: SIN ERROR · Validación completa</div><div style="font-size:18px;font-weight:800;margin-top:4px;">Procedimiento y resultado coherentes con el algoritmo por columnas</div><div style="font-size:13px;margin-top:4px;">Operación: <strong>52 − 38</strong> · Préstamo y descuento registrados.</div>';
     ev.innerHTML = '<tr><td>1</td><td>D → U</td><td>Tachado en 5 (→4) y +10 en U</td><td>Reagrupación correctamente registrada</td></tr><tr><td>2</td><td>U, D</td><td>Resultados U=4, D=1</td><td>Sin desviaciones del catálogo</td></tr>';
     fb.textContent = '«Registraste la reagrupación y descontaste la decena prestada correctamente en cada columna.»';
   }
 }
 
 function saveTeacherClass() {
-  const chosen = document.querySelector('input[name="doc-class"]:checked').value;
+  const selected = document.querySelector('input[name="doc-class"]:checked');
+  if (!selected) { alert('Selecciona una categoría de la rúbrica antes de guardar.'); return; }
+  const chosen = selected.value;
+  const match = chosen === 'E1' ? 'COINCIDENCIA' : 'DESACUERDO';
   const box = document.getElementById('blind-box');
   box.style.background = '#dcfce7';
   box.style.color = '#14532d';
   box.style.border = '1px solid #22c55e';
-  box.innerHTML = `✅ <strong>Clasificación docente guardada (${chosen})</strong> — Comparación revelada:<br/>Diagnóstico del motor: <strong>E1 (Regla R-E1)</strong> · Estado: <strong>COINCIDENCIA EXACTA</strong>`;
+  box.innerHTML = `✅ <strong>Clasificación docente guardada (${chosen})</strong> — Comparación revelada:<br/>Diagnóstico del motor: <strong>E1 (Regla R-E1)</strong> · Estado: <strong>${match}</strong>`;
 }
 
 function exportCSV() {
-  const csv = 'ref,E1,E2,E3,E4,E5,sin_error,amb_nc\nE1,0,0,0,0,0,0,0\nE2,0,0,0,0,0,0,0\nE3,0,0,0,0,0,0,0\nE4,0,0,0,0,0,0,0\nE5,0,0,0,0,0,0,0\nsin_error,0,0,0,0,0,0,0\n';
+  const csv = 'ref,E1,E2,E3,E4,E5,sin_error,ambiguo,no_clasificado\nE1,0,0,0,0,0,0,0,0\nE2,0,0,0,0,0,0,0,0\nE3,0,0,0,0,0,0,0,0\nE4,0,0,0,0,0,0,0,0\nE5,0,0,0,0,0,0,0,0\nsin_error,0,0,0,0,0,0,0,0\nambiguo,0,0,0,0,0,0,0,0\nno_clasificado,0,0,0,0,0,0,0,0\n';
   const blob = new Blob([csv], { type: 'text/csv' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
